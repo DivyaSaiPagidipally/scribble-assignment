@@ -7,6 +7,8 @@ export const STARTER_WORDS = [
   "guitar",
   "sunflower",
   "dragon",
+  "comet",
+  "kite",
   "balloon",
   "otter",
   "maple"
