@@ -11,6 +11,8 @@ export const STARTER_WORDS = [
   "kite",
   "balloon",
   "otter",
+  "fox",
+  "pearl",
   "maple",
   "wolf",
   "ruby"
