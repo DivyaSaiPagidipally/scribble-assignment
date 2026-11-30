@@ -22,7 +22,7 @@ It already provides:
 - starter routes and screens for Start, Create Room, Join Room, Lobby, and Game
 - starter room API with in-memory state
 - starter seed data:
-  - words: `rocket`, `pizza`, `castle`, `guitar`, `sunflower`, `dragon`, `comet`, `kite`, `balloon`, `otter`, `maple`, `fox`, `pearl`
+  - words: `rocket`, `pizza`, `castle`, `guitar`, `sunflower`, `dragon`, `comet`, `kite`, `balloon`, `otter`, `fox`, `pearl`, `maple`, `wolf`, `ruby`
   - roles: `drawer`, `guesser`
 
 It does not implement the required room and gameplay features described in the business scenarios below.
