@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { STARTER_WORDS } from "./starterData.js";
 
 describe("STARTER_WORDS", () => {
-  it("ends with balloon, comet, and kite", () => {
-    expect(STARTER_WORDS.slice(-3)).toEqual(["balloon", "comet", "kite"]);
+  it("includes comet and kite before ending with balloon, otter, and maple", () => {
+    expect(STARTER_WORDS.slice(-5)).toEqual(["comet", "kite", "balloon", "otter", "maple"]);
   });
 });

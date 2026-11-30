@@ -7,9 +7,11 @@ export const STARTER_WORDS = [
   "guitar",
   "sunflower",
   "dragon",
-  "balloon",
   "comet",
-  "kite"
+  "kite",
+  "balloon",
+  "otter",
+  "maple"
 ] as const;
 
 export const STARTER_ROLES: ParticipantRole[] = ["drawer", "guesser"];
