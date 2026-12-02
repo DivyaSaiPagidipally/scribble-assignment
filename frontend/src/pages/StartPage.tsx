@@ -6,6 +6,7 @@ export function StartPage() {
   return (
     <section className="panel hero">
       <div className="start-hero__content" style={{ paddingBottom: '16px' }}>
+        <p>Hello</p>
         <PageHeader
           kicker="Play Now"
           title="Scribble Game"
@@ -35,6 +36,8 @@ export function StartPage() {
           <p>Score the most points across all rounds to be crowned the winner.</p>
         </Card>
       </div>
+
+      <footer className="start-page__footer">Scribble@2026</footer>
     </section>
   );
 }
