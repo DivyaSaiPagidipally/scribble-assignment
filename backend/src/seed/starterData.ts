@@ -5,9 +5,15 @@ export const STARTER_WORDS = [
   "pizza",
   "castle",
   "guitar",
-  "sunflower",
   "dragon",
+  "comet",
+  "kite",
   "balloon",
+  "otter",
+  "maple",
+  "fox",
+  "pearl",
+  "sunflower",
   "penguin",
   "volcano"
 ] as const;
