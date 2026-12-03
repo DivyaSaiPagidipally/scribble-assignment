@@ -289,7 +289,14 @@ input {
 }
 
 .button-row--hero {
+  align-items: flex-start;
   padding-top: 8px;
+}
+
+.start-hero__join {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
 }
 
 .button-row--spread {
@@ -581,6 +588,10 @@ input {
   }
 
   .button {
+    width: 100%;
+  }
+
+  .start-hero__join {
     width: 100%;
   }
 
