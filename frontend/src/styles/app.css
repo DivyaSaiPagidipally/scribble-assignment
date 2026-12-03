@@ -145,6 +145,12 @@ input {
   align-items: stretch;
 }
 
+.app-shell__footer {
+  padding-top: 24px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 /* Panel styles (forms, hero sections) */
 .panel {
   width: 100%;
