@@ -16,9 +16,12 @@ export function StartPage() {
           <Link className="button button--primary" to="/create-room">
             Create Room
           </Link>
-          <Link className="button button--secondary" to="/join-room">
-            Join Room
-          </Link>
+          <div className="start-hero__join">
+            <Link className="button button--secondary" to="/join-room">
+              Join Room
+            </Link>
+            <span className="room-code-badge__hint">Ask a friend for the room code</span>
+          </div>
         </div>
       </div>
 
