@@ -27,7 +27,7 @@ export function JoinRoomPage() {
       <PageHeader
         kicker="Existing lobby"
         title="Join Room"
-        description="Enter your player name and the room code to join an existing lobby."
+        description="Enter a room code to join your friends"
       />
       <form className="form" onSubmit={handleSubmit}>
         <label className="form__field">
