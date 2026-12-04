@@ -1,3 +1,3 @@
 # Support
 
-For questions, open a GitHub issue.
+Please open a GitHub issue for questions.
