@@ -9,6 +9,7 @@ export function StartPage() {
         <PageHeader
           kicker="Play Now"
           title="Scribble Game"
+          tagline="It's time for chillout"
           description="Create a new room to play with friends or join an existing game using a room code. Take turns drawing and guessing words in real-time."
         />
 
