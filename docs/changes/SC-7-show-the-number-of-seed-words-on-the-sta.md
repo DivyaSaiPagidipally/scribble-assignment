@@ -7,6 +7,7 @@ Show the number of seed words on the Start page
 - Backend: added `GET /words` in `backend/src/api/router.ts`. It returns `{ words: listWords() }`, reusing the existing `listWords()` from the room store, which copies `STARTER_WORDS`.
 - Frontend: added `api.fetchWords()` in `frontend/src/services/api.ts`.
 - Frontend: `frontend/src/pages/StartPage.tsx` fetches the words on mount and renders `<N> words to draw` in a `<p class="start-word-count">` directly after the page header (under the `Scribble Game` heading). If the request fails, the line is not rendered.
+- Frontend: `frontend/src/styles/app.css` adds a `.start-word-count` rule with `font-style: italic`, following the reviewer's change request (the line uses the same colour and size as the page-header paragraphs). The class is needed because the line sits outside `.page-header`, so the existing `.page-header p` rule does not reach it.
 
 ## Decisions
 
@@ -14,7 +15,7 @@ Show the number of seed words on the Start page
 - The count is computed on the frontend from the returned array (`words.length`), so the backend only returns data.
 - On failure the state stays `null` and nothing is shown. No error text is displayed, per the ticket ("the line is hidden").
 - Used the existing `request` helper, so the API base URL and error handling are unchanged.
-- No new CSS: the line uses the default paragraph styling. A class name is set so it can be styled later.
+- Italic styling was added at reviewer request. The rule lives in `app.css` (the project keeps classes there), not inline, so it matches the other styles.
 
 ## How each criterion is met
 
@@ -36,6 +37,8 @@ Show the number of seed words on the Start page
 - The failure-path test (criterion 3) was written together with the implementation, so I did not record a separate red run for it. It passed on its first run.
 - Backend `npm test`: 9 files, 16 tests passed (before: 15).
 - Frontend `npm test`: 5 files, 16 tests passed (before: 14). The React Router future-flag warnings were already there before this change.
+- Reviewer change (italic): no unit test was added. The rule is styling-only, so there is no behaviour a test can assert. Verified by `npx vite build`, which emits `.start-word-count{...font-style:italic}` into the CSS bundle. A browser check of the italic line is still needed (see Open questions).
+- Re-run after the italic change: backend `npx vitest run` 9 files / 16 tests passed; frontend `npx vitest run` 5 files / 16 tests passed; backend `npx tsc -p tsconfig.json --noEmit` passed; frontend `npx tsc -b && npx vite build` passed.
 - Backend `npx tsc -p tsconfig.json --noEmit`: passed.
 - Frontend `npx tsc -b`: passed. `npx vite build`: passed.
 - No lint script or config exists in either package. `git diff --check`: passed.
@@ -47,4 +50,4 @@ Show the number of seed words on the Start page
 
 ## Open questions
 
-- None.
+- The reviewer asked for an E2E check of the italic line. No browser tool was available in this run, so the italic style is verified by the build output and not in a browser. Someone should load `http://localhost:5173` and confirm the line is italic.
