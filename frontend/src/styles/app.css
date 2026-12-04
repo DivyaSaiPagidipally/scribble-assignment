@@ -212,6 +212,12 @@ input {
   font-size: 1.05rem;
 }
 
+.page-header p.page-header__tagline {
+  color: var(--brand-strong);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
 .hero__grid,
 .summary-grid,
 .single-column-grid {
