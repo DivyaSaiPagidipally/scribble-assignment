@@ -43,6 +43,9 @@ async function request<T>(path: string, init?: RequestInit) {
 }
 
 export const api = {
+  fetchWords() {
+    return request<{ words: string[] }>("/words");
+  },
   createRoom(playerName: string) {
     return request<RoomSessionResponse>("/rooms", {
       method: "POST",
