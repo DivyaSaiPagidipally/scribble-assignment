@@ -105,6 +105,7 @@ Backend endpoints currently available:
 - `POST /rooms`
 - `POST /rooms/:code/join`
 - `GET /rooms/:code`
+- `GET /words` returns `{ "words": [...] }` with the seed words; the Start page uses it to show the word count
 
 The backend stores all room data in memory only. Restarting the backend clears all rooms. Create, join, and fetch responses include `room.participants`, each with `id`, `name`, `role` (`drawer` or `guesser`), and `joinedAt`. The creator is assigned drawer on creation; later joiners are guessers. Roles are not user-selected or reassigned in this feature.
 

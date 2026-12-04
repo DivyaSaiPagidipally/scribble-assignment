@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { Router } from "express";
 import { createRoomsRouter } from "./rooms.js";
+import { listWords } from "../services/roomStore.js";
 
 export function createApiRouter() {
   const router = Router();
@@ -10,6 +11,10 @@ export function createApiRouter() {
       ok: true,
       service: "scribble-api"
     });
+  });
+
+  router.get("/words", (_request, response) => {
+    response.json({ words: listWords() });
   });
 
   router.use("/rooms", createRoomsRouter());
