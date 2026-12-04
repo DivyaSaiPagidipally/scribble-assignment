@@ -1,1 +1,1 @@
-Questions go to GitHub issues.
+Questions go to GitHub Discussions.
