@@ -145,6 +145,21 @@ input {
   align-items: stretch;
 }
 
+/* In normal flow after <main>, so it sits below the content and never overlays it */
+.app-shell__footer {
+  width: min(1200px, 100%);
+  margin: 32px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.app-shell__footer p {
+  margin: 0;
+}
+
 /* Panel styles (forms, hero sections) */
 .panel {
   width: 100%;
