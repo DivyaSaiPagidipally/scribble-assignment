@@ -13,6 +13,9 @@ export function AppShell({ children }: PropsWithChildren) {
         </div>
       </header>
       <main className="app-shell__main">{children}</main>
+      <footer className="app-shell__footer">
+        <a href="mailto:helll@scribble">helll@scribble</a>
+      </footer>
     </div>
   );
 }

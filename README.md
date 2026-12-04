@@ -74,6 +74,7 @@ The current branch is scaffold-only.
 Implemented today:
 
 - app shell and page routing
+- footer on every page with a `mailto:helll@scribble` contact link
 - branded landing page and cleaned starter UI
 - create room flow, with a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
