@@ -1,3 +1,1 @@
-# Support
-
-For help, email the maintainers.
+Questions go to GitHub issues.
