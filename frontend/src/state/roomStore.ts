@@ -1,13 +1,6 @@
-import {
-  createElement,
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useSyncExternalStore,
-  type PropsWithChildren
-} from "react";
 import { api, type RoomSessionResponse, type RoomSnapshot } from "../services/api";
+
+export { RoomStoreProvider, useRoomState, useRoomStore } from "./roomStoreContext";
 
 export interface RoomState {
   room: RoomSnapshot | null;
@@ -18,7 +11,7 @@ export interface RoomState {
 
 type Listener = () => void;
 
-class RoomStore {
+export class RoomStore {
   private state: RoomState = {
     room: null,
     participantId: null,
@@ -98,33 +91,4 @@ class RoomStore {
     this.setRoomSnapshot(response.room);
     return response.room;
   }
-}
-
-const RoomStoreContext = createContext<RoomStore | null>(null);
-
-export function RoomStoreProvider({ children }: PropsWithChildren) {
-  const storeRef = useRef<RoomStore | null>(null);
-
-  if (!storeRef.current) {
-    storeRef.current = new RoomStore();
-  }
-
-  useEffect(() => undefined, []);
-
-  return createElement(RoomStoreContext.Provider, { value: storeRef.current }, children);
-}
-
-export function useRoomStore() {
-  const store = useContext(RoomStoreContext);
-
-  if (!store) {
-    throw new Error("RoomStoreProvider is missing");
-  }
-
-  return store;
-}
-
-export function useRoomState() {
-  const store = useRoomStore();
-  return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
 }
