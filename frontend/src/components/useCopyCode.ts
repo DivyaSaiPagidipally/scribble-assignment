@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 export type CopyState = "idle" | "copied" | "error";
 
+const COPY_RESET_MS = 2000;
+
 export function useCopyCode(code: string) {
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -20,14 +22,15 @@ export function useCopyCode(code: string) {
     clearTimeout(timer.current ?? undefined);
     setCopyState("idle");
 
+    let outcome: CopyState = "copied";
     try {
       await navigator.clipboard.writeText(code);
-      if (currentRequest !== request.current) return;
-      setCopyState("copied");
-      timer.current = setTimeout(() => setCopyState("idle"), 2000);
     } catch {
-      if (currentRequest === request.current) setCopyState("error");
+      outcome = "error";
     }
+    if (currentRequest !== request.current) return;
+    setCopyState(outcome);
+    if (outcome === "copied") timer.current = setTimeout(setCopyState, COPY_RESET_MS, "idle");
   }
 
   return { copyState, copy };
