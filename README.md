@@ -138,7 +138,7 @@ Use this to confirm the starter works from a clean clone:
 
 1. Start the backend and confirm `http://localhost:3001/health` returns `{ "ok": true }`.
 2. Start the frontend and open `http://localhost:5173`.
-3. Confirm the Start screen shows `Create Room` and `Join Room`.
+3. Confirm the Start screen shows `Create Room` and `Join Room`, and a `How to play` link under the heading that opens [HOW_TO_PLAY.md](HOW_TO_PLAY.md) on GitHub in a new tab. After you create or join a room, returning to the Start screen in the same tab shows that room code with a Copy button.
 4. Create a room and confirm you land on the Lobby screen. Select Copy next to the room code, paste it to verify it matches, and confirm Copied returns to Copy after about two seconds. The button also works with keyboard focus and activation.
 5. Open another tab, join the same room, and use the Lobby refresh button to load the latest player cards and count. Confirm the creator appears first with a drawer badge, the joiner has a guesser badge, and each tab highlights its own player with `(You)`. The list only changes on refresh.
 6. Open the Game screen and confirm the canvas, guess input, scoreboard, and result areas are placeholders only.
