@@ -12,6 +12,15 @@ export function StartPage() {
           description="Create a new room to play with friends or join an existing game using a room code. Take turns drawing and guessing words in real-time."
         />
 
+        <aside className="start-tips" aria-label="Quick tips">
+          <h2>Quick tips</h2>
+          <ul>
+            <li>Take turns drawing.</li>
+            <li>Guess in the chat.</li>
+            <li>Faster guesses score more.</li>
+          </ul>
+        </aside>
+
         <div className="button-row button-row--hero">
           <Link className="button button--primary" to="/create-room">
             Create Room
@@ -20,6 +29,7 @@ export function StartPage() {
             Join Room
           </Link>
         </div>
+        <p className="start-hero__players-hint">Players: 2–8</p>
       </div>
 
       <div className="hero__grid" style={{ marginTop: '16px' }}>
