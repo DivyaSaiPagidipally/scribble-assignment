@@ -135,6 +135,18 @@ describe("lobby participants", () => {
     }
   });
 
+  it("offers a Back to start link that keeps the room session", async () => {
+    const view = renderLobby(snapshot([ada]));
+    try {
+      const link = Array.from(view.container.querySelectorAll("a")).find((item) => item.textContent === "Back to start");
+      expect(link?.getAttribute("href")).toBe("/");
+      await act(async () => link?.click());
+      expect(view.container.querySelector(".room-code-badge__code")?.textContent).toBe("ABCD");
+    } finally {
+      view.cleanup();
+    }
+  });
+
   it("keeps the last list and reports a refresh failure", async () => {
     vi.spyOn(api, "fetchRoom").mockRejectedValue(new Error("Network error"));
     const view = renderLobby(snapshot([ada]));

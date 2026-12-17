@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
 import { Card } from "../components/Card";
 import { PageHeader } from "../components/PageHeader";
+import { RoomCodeBadge } from "../components/RoomCodeBadge";
+import { useRoomState } from "../state/roomStore";
 
 export function StartPage() {
+  const { room } = useRoomState();
+
   return (
     <section className="panel hero">
       <div className="start-hero__content" style={{ paddingBottom: '16px' }}>
@@ -20,6 +24,13 @@ export function StartPage() {
             Join Room
           </Link>
         </div>
+
+        {room ? (
+          <div className="start-room">
+            <p className="start-room__label">Your room</p>
+            <RoomCodeBadge code={room.code} />
+          </div>
+        ) : null}
       </div>
 
       <div className="hero__grid" style={{ marginTop: '16px' }}>

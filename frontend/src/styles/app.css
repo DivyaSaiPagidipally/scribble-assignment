@@ -180,6 +180,17 @@ input {
   max-width: 800px;
 }
 
+.start-room {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.start-room__label {
+  margin: 0;
+  font-weight: 600;
+}
+
 .page-header {
   display: grid;
   gap: 12px;
