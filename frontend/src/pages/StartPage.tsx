@@ -2,6 +2,12 @@ import { Link } from "react-router-dom";
 import { Card } from "../components/Card";
 import { PageHeader } from "../components/PageHeader";
 
+const QUICK_TIPS: readonly string[] = [
+  "Take turns drawing.",
+  "Guess in the chat.",
+  "Faster guesses score more.",
+];
+
 export function StartPage() {
   return (
     <section className="panel hero">
@@ -11,6 +17,15 @@ export function StartPage() {
           title="Scribble Game"
           description="Create a new room to play with friends or join an existing game using a room code. Take turns drawing and guessing words in real-time."
         />
+
+        <aside className="quick-tips" aria-labelledby="quick-tips-title">
+          <h2 id="quick-tips-title" className="quick-tips__title">Quick tips</h2>
+          <ul className="quick-tips__list">
+            {QUICK_TIPS.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </aside>
 
         <div className="button-row button-row--hero">
           <Link className="button button--primary" to="/create-room">
