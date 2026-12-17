@@ -1,8 +1,14 @@
 import { Link } from "react-router-dom";
 import { Card } from "../components/Card";
 import { PageHeader } from "../components/PageHeader";
+import { RoomCodeBadge } from "../components/RoomCodeBadge";
+import { useRoomState } from "../state/roomStore";
+
+const HOW_TO_PLAY_URL = "https://github.com/DivyaSaiPagidipally/scribble-assignment/blob/main/HOW_TO_PLAY.md";
 
 export function StartPage() {
+  const { room } = useRoomState();
+
   return (
     <section className="panel hero">
       <div className="start-hero__content" style={{ paddingBottom: '16px' }}>
@@ -11,6 +17,9 @@ export function StartPage() {
           title="Scribble Game"
           description="Create a new room to play with friends or join an existing game using a room code. Take turns drawing and guessing words in real-time."
         />
+        <a className="start-hero__how-to" href={HOW_TO_PLAY_URL} target="_blank" rel="noopener noreferrer">
+          How to play
+        </a>
 
         <div className="button-row button-row--hero">
           <Link className="button button--primary" to="/create-room">
@@ -19,6 +28,7 @@ export function StartPage() {
           <Link className="button button--secondary" to="/join-room">
             Join Room
           </Link>
+          {room ? <RoomCodeBadge code={room.code} /> : null}
         </div>
       </div>
 

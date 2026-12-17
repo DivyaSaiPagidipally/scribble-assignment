@@ -180,6 +180,12 @@ input {
   max-width: 800px;
 }
 
+.start-hero__how-to {
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .page-header {
   display: grid;
   gap: 12px;
