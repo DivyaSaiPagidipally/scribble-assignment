@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../app.js";
 import type { Server } from "node:http";
 import type { ParticipantRole } from "../models/game.js";
-import { createRoom, saveRoom } from "../services/roomStore.js";
+import { countRooms, createRoom, saveRoom } from "../services/roomStore.js";
 
 let server: Server;
 let baseUrl: string;
@@ -48,5 +48,19 @@ describe("room API roles", () => {
     const response = await fetch(`${baseUrl}/rooms/${room.code}`);
     expect(response.status).toBe(500);
     expect(await response.json()).toEqual({ message: "Invalid room response" });
+  });
+});
+
+describe("room count API", () => {
+  it("GET /api/rooms/count returns the number of rooms in the store", async () => {
+    const before = await fetch(`${baseUrl}/api/rooms/count`);
+    expect(before.status).toBe(200);
+    const { count: initial } = await before.json();
+    expect(initial).toBe(countRooms());
+    createRoom("Alice");
+    createRoom("Bob");
+    const after = await fetch(`${baseUrl}/api/rooms/count`);
+    expect(after.status).toBe(200);
+    expect(await after.json()).toEqual({ count: initial + 2 });
   });
 });

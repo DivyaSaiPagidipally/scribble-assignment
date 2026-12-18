@@ -74,7 +74,7 @@ The current branch is scaffold-only.
 Implemented today:
 
 - app shell and page routing
-- branded landing page and cleaned starter UI
+- branded landing page and cleaned starter UI, with an open-room count (for example `3 rooms open`) under the Start page title, omitted if the count cannot be loaded
 - create room flow, with a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
 - fetch room snapshot flow
@@ -105,6 +105,7 @@ Backend endpoints currently available:
 - `POST /rooms`
 - `POST /rooms/:code/join`
 - `GET /rooms/:code`
+- `GET /api/rooms/count` returns `{ "count": n }`, the number of rooms currently in the in-memory store
 
 The backend stores all room data in memory only. Restarting the backend clears all rooms. Create, join, and fetch responses include `room.participants`, each with `id`, `name`, `role` (`drawer` or `guesser`), and `joinedAt`. The creator is assigned drawer on creation; later joiners are guessers. Roles are not user-selected or reassigned in this feature.
 
@@ -138,7 +139,7 @@ Use this to confirm the starter works from a clean clone:
 
 1. Start the backend and confirm `http://localhost:3001/health` returns `{ "ok": true }`.
 2. Start the frontend and open `http://localhost:5173`.
-3. Confirm the Start screen shows `Create Room` and `Join Room`.
+3. Confirm the Start screen shows `Create Room` and `Join Room`, and a line such as `0 rooms open` under the title (`1 room open` after creating one room and reloading). If the backend is unreachable, the line is omitted and the page still renders.
 4. Create a room and confirm you land on the Lobby screen. Select Copy next to the room code, paste it to verify it matches, and confirm Copied returns to Copy after about two seconds. The button also works with keyboard focus and activation.
 5. Open another tab, join the same room, and use the Lobby refresh button to load the latest player cards and count. Confirm the creator appears first with a drawer badge, the joiner has a guesser badge, and each tab highlights its own player with `(You)`. The list only changes on refresh.
 6. Open the Game screen and confirm the canvas, guess input, scoreboard, and result areas are placeholders only.

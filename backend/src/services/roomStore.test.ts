@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRoom, getRoom, joinRoom, saveRoom, toRoomSnapshot } from "./roomStore.js";
+import { countRooms, createRoom, getRoom, joinRoom, saveRoom, toRoomSnapshot } from "./roomStore.js";
 
 describe("roomStore", () => {
   it("createRoom returns a room with a 4-character uppercase code", () => {
@@ -30,6 +30,13 @@ describe("roomStore", () => {
     const { room } = createRoom("Alice");
     saveRoom({ ...room, participants: [] });
     expect(joinRoom(room.code, "Bob")?.room.participants[0].role).toBe("guesser");
+  });
+
+  it("countRooms counts created rooms but not joins", () => {
+    const before = countRooms();
+    const { room } = createRoom("Alice");
+    joinRoom(room.code, "Bob");
+    expect(countRooms()).toBe(before + 1);
   });
 
   it("joinRoom returns null for an unknown room code", () => {
