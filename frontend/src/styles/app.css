@@ -180,6 +180,12 @@ input {
   max-width: 800px;
 }
 
+.start-hero__room-count {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
 .page-header {
   display: grid;
   gap: 12px;

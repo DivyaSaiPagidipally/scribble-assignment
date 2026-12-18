@@ -45,4 +45,16 @@ describe("api service", () => {
       expect.anything()
     );
   });
+
+  it("fetchRoomCount sends GET to /api/rooms/count and returns the count", async () => {
+    const mockResponse = { ok: true, json: () => Promise.resolve({ count: 4 }) };
+    vi.mocked(fetch).mockResolvedValue(mockResponse as unknown as Response);
+
+    await expect(api.fetchRoomCount()).resolves.toEqual({ count: 4 });
+
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/api\/rooms\/count$/),
+      expect.anything()
+    );
+  });
 });

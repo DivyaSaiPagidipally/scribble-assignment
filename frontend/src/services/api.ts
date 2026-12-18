@@ -58,5 +58,8 @@ export const api = {
   fetchRoom(code: string, participantId?: string) {
     const query = participantId ? `?participantId=${encodeURIComponent(participantId)}` : "";
     return request<{ room: RoomSnapshot }>(`/rooms/${encodeURIComponent(code)}${query}`);
+  },
+  fetchRoomCount() {
+    return request<{ count: number }>("/api/rooms/count");
   }
 };

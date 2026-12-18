@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { Router } from "express";
 import { createRoomsRouter } from "./rooms.js";
+import { roomCountResponseSchema, validateResponse } from "./schemas.js";
+import { countRooms } from "../services/roomStore.js";
 
 export function createApiRouter() {
   const router = Router();
@@ -10,6 +12,10 @@ export function createApiRouter() {
       ok: true,
       service: "scribble-api"
     });
+  });
+
+  router.get("/api/rooms/count", (_request, response) => {
+    response.json(validateResponse(roomCountResponseSchema, { count: countRooms() }));
   });
 
   router.use("/rooms", createRoomsRouter());
