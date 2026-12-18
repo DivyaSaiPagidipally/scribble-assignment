@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRoom, getRoom, joinRoom, saveRoom, toRoomSnapshot } from "./roomStore.js";
+import { createRoom, getRoom, getRoomStats, joinRoom, saveRoom, toRoomSnapshot } from "./roomStore.js";
 
 describe("roomStore", () => {
   it("createRoom returns a room with a 4-character uppercase code", () => {
@@ -36,5 +36,14 @@ describe("roomStore", () => {
     const result = joinRoom("ZZZZ", "Bob");
 
     expect(result).toBeNull();
+  });
+
+  it("getRoomStats counts open rooms and players across all rooms", () => {
+    const before = getRoomStats();
+    const first = createRoom("Alice");
+    joinRoom(first.room.code, "Bob");
+    createRoom("Carol");
+
+    expect(getRoomStats()).toEqual({ rooms: before.rooms + 2, players: before.players + 3 });
   });
 });

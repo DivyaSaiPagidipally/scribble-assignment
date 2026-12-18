@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { Router } from "express";
-import { createRoomsRouter } from "./rooms.js";
+import { createRoomsRouter, getRoomStatsHandler } from "./rooms.js";
 
 export function createApiRouter() {
   const router = Router();
@@ -12,6 +12,7 @@ export function createApiRouter() {
     });
   });
 
+  router.get("/api/rooms/stats", getRoomStatsHandler);
   router.use("/rooms", createRoomsRouter());
 
   return router;

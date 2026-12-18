@@ -45,4 +45,20 @@ describe("api service", () => {
       expect.anything()
     );
   });
+
+  it("fetchRoomStats sends GET to /api/rooms/stats and returns the counts", async () => {
+    const mockResponse = {
+      ok: true,
+      json: () => Promise.resolve({ rooms: 2, players: 5 }),
+    };
+    vi.mocked(fetch).mockResolvedValue(mockResponse as unknown as Response);
+
+    const stats = await api.fetchRoomStats();
+
+    expect(stats).toEqual({ rooms: 2, players: 5 });
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/api\/rooms\/stats$/),
+      expect.anything()
+    );
+  });
 });
