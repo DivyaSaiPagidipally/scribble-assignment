@@ -204,6 +204,13 @@ input {
   letter-spacing: -0.025em;
 }
 
+.start-stats {
+  margin: 12px 0 0;
+  color: var(--brand-strong);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .page-header p,
 .card p,
 .placeholder-page p {

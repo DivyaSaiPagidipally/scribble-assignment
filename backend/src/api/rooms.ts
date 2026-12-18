@@ -1,3 +1,4 @@
+import type { RequestHandler } from "express";
 import { Router } from "express";
 import {
   createRoomSchema,
@@ -6,10 +7,19 @@ import {
   roomCodeParamsSchema,
   roomResponseSchema,
   roomSessionResponseSchema,
+  roomStatsResponseSchema,
   roomViewerQuerySchema,
   validateResponse
 } from "./schemas.js";
-import { createRoom, getRoom, joinRoom, toRoomSnapshot } from "../services/roomStore.js";
+import { createRoom, getRoom, getRoomStats, joinRoom, toRoomSnapshot } from "../services/roomStore.js";
+
+export const getRoomStatsHandler: RequestHandler = (_request, response, next) => {
+  try {
+    response.json(validateResponse(roomStatsResponseSchema, getRoomStats()));
+  } catch (error) {
+    next(error);
+  }
+};
 
 export function createRoomsRouter() {
   const router = Router();

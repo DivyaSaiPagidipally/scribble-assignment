@@ -91,6 +91,16 @@ export function getRoom(code: string) {
   return room ? cloneRoom(room) : null;
 }
 
+export function getRoomStats() {
+  let players = 0;
+
+  for (const room of rooms.values()) {
+    players += room.participants.length;
+  }
+
+  return { rooms: rooms.size, players };
+}
+
 export function saveRoom(room: Room) {
   room.updatedAt = now();
   rooms.set(room.code, cloneRoom(room));
