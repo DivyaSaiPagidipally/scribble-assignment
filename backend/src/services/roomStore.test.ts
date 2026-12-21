@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { createRoom, getRoom, joinRoom, saveRoom, toRoomSnapshot } from "./roomStore.js";
+import { countRooms, createRoom, getRoom, joinRoom, saveRoom, toRoomSnapshot } from "./roomStore.js";
 
 describe("roomStore", () => {
+  it("countRooms counts every room held in memory, including a newly created one", () => {
+    const before = countRooms();
+    createRoom("Alice");
+    expect(countRooms()).toBe(before + 1);
+  });
+
   it("createRoom returns a room with a 4-character uppercase code", () => {
     const result = createRoom("Alice");
 

@@ -36,6 +36,8 @@ export const roomSessionResponseSchema = z.object({
 
 export const roomResponseSchema = z.object({ room: roomSnapshotSchema });
 
+export const roomCountResponseSchema = z.object({ count: z.number().int().nonnegative() });
+
 export function validateResponse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value);
   if (!result.success) throw new Error("Invalid room response");

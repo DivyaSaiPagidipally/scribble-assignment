@@ -4,12 +4,13 @@ import {
   HttpError,
   joinRoomSchema,
   roomCodeParamsSchema,
+  roomCountResponseSchema,
   roomResponseSchema,
   roomSessionResponseSchema,
   roomViewerQuerySchema,
   validateResponse
 } from "./schemas.js";
-import { createRoom, getRoom, joinRoom, toRoomSnapshot } from "../services/roomStore.js";
+import { countRooms, createRoom, getRoom, joinRoom, toRoomSnapshot } from "../services/roomStore.js";
 
 export function createRoomsRouter() {
   const router = Router();
@@ -23,6 +24,14 @@ export function createRoomsRouter() {
         participantId: result.participantId,
         room: toRoomSnapshot(result.room, result.participantId)
       }));
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  router.get("/count", (_request, response, next) => {
+    try {
+      response.json(validateResponse(roomCountResponseSchema, { count: countRooms() }));
     } catch (error) {
       next(error);
     }

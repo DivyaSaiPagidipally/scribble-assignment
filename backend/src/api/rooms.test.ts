@@ -50,3 +50,24 @@ describe("room API roles", () => {
     expect(await response.json()).toEqual({ message: "Invalid room response" });
   });
 });
+
+describe("room count API", () => {
+  it("returns the number of rooms held by the backend", async () => {
+    createRoom("Alice");
+    const response = await fetch(`${baseUrl}/rooms/count`);
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toEqual({ count: expect.any(Number) });
+    expect(body.count).toBeGreaterThanOrEqual(1);
+  });
+
+  it("increases by one after a room is created through the API", async () => {
+    const before = (await (await fetch(`${baseUrl}/rooms/count`)).json()).count;
+    const created = await fetch(`${baseUrl}/rooms`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playerName: "Dana" })
+    });
+    expect(created.status).toBe(201);
+    const after = (await (await fetch(`${baseUrl}/rooms/count`)).json()).count;
+    expect(after).toBe(before + 1);
+  });
+});

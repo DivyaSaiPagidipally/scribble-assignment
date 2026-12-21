@@ -75,7 +75,7 @@ Implemented today:
 
 - app shell and page routing
 - branded landing page and cleaned starter UI
-- create room flow, with a Copy button on the room code badge in the lobby and game screens
+- create room flow, with an open-room count (`N rooms open`) under the form and a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
 - fetch room snapshot flow
 - in-memory room storage on the backend
@@ -103,6 +103,7 @@ Backend endpoints currently available:
 
 - `GET /health`
 - `POST /rooms`
+- `GET /rooms/count` returns `{ "count": N }`, the number of rooms the backend currently holds in memory
 - `POST /rooms/:code/join`
 - `GET /rooms/:code`
 
@@ -139,10 +140,11 @@ Use this to confirm the starter works from a clean clone:
 1. Start the backend and confirm `http://localhost:3001/health` returns `{ "ok": true }`.
 2. Start the frontend and open `http://localhost:5173`.
 3. Confirm the Start screen shows `Create Room` and `Join Room`.
-4. Create a room and confirm you land on the Lobby screen. Select Copy next to the room code, paste it to verify it matches, and confirm Copied returns to Copy after about two seconds. The button also works with keyboard focus and activation.
+4. Open Create Room and confirm the line under the form reads `0 rooms open` on a fresh backend (`1 room open` for one room). Create a room and confirm you land on the Lobby screen. Select Copy next to the room code, paste it to verify it matches, and confirm Copied returns to Copy after about two seconds. The button also works with keyboard focus and activation.
 5. Open another tab, join the same room, and use the Lobby refresh button to load the latest player cards and count. Confirm the creator appears first with a drawer badge, the joiner has a guesser badge, and each tab highlights its own player with `(You)`. The list only changes on refresh.
 6. Open the Game screen and confirm the canvas, guess input, scoreboard, and result areas are placeholders only.
-7. Treat any start-page marketing copy as presentational only; use this README for actual supported scope.
+7. Reload `http://localhost:5173/create-room` and confirm the open-room count has gone up by one for each room created.
+8. Treat any start-page marketing copy as presentational only; use this README for actual supported scope.
 
 ## Recommended Build Order
 

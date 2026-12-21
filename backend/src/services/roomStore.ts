@@ -91,6 +91,10 @@ export function getRoom(code: string) {
   return room ? cloneRoom(room) : null;
 }
 
+export function countRooms() {
+  return rooms.size;
+}
+
 export function saveRoom(room: Room) {
   room.updatedAt = now();
   rooms.set(room.code, cloneRoom(room));
