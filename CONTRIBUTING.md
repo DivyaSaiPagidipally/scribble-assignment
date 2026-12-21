@@ -20,3 +20,5 @@ VITE_API_URL=http://localhost:3001 npm run dev
 ```
 
 Open http://localhost:5173. Setting `VITE_API_URL` is necessary because the starter's default API URL contains `/bug`. See the [README](README.md) for more details and verification steps.
+
+To open a pull request, push your branch to your fork and open it against `main`, filling in [the PR template](.github/pull_request_template.md).
