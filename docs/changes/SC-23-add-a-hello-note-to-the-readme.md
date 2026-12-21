@@ -25,6 +25,7 @@ Run `cd backend && npx vitest run src/readme.test.ts`, or run `tail -1 README.md
 - Added `backend/src/readme.test.ts`. It failed before the README edit, as expected, and passed after it.
 - Backend `npm test`: 16 passed. Frontend `npm test`: 51 passed.
 - Backend `npx tsc -p tsconfig.json --noEmit` passed. The project has no lint script.
+- Second run (this branch already had the change; re-verified with no code changes): `npx vitest run src/readme.test.ts` 1 passed, backend `npm test` 16 passed, frontend `npm test` 51 passed, backend `tsc --noEmit` clean.
 
 ## Docs updated
 
