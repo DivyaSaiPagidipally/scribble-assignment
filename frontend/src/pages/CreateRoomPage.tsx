@@ -1,13 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "../components/PageHeader";
+import { api } from "../services/api";
 import { useRoomStore } from "../state/roomStore";
+
+function formatRoomCount(count: number) {
+  return `${count} ${count === 1 ? "room" : "rooms"} open`;
+}
 
 export function CreateRoomPage() {
   const [playerName, setPlayerName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
   const roomStore = useRoomStore();
+  const [roomCount, setRoomCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    api.fetchRoomCount()
+      .then(({ count }) => {
+        if (active) setRoomCount(count);
+      })
+      .catch(() => {
+        // The count is informational; leave it hidden if the backend cannot be reached.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,6 +70,7 @@ export function CreateRoomPage() {
           </button>
         </div>
       </form>
+      {roomCount !== null ? <p className="room-count">{formatRoomCount(roomCount)}</p> : null}
     </section>
   );
 }

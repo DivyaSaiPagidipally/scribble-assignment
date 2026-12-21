@@ -46,3 +46,17 @@ describe("api service", () => {
     );
   });
 });
+
+describe("api service room count", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  it("fetchRoomCount sends GET to /rooms/count and returns the count", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: () => Promise.resolve({ count: 3 }) } as unknown as Response);
+
+    await expect(api.fetchRoomCount()).resolves.toEqual({ count: 3 });
+
+    expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/rooms\/count$/), expect.anything());
+  });
+});

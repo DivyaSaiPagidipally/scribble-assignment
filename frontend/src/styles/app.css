@@ -390,6 +390,12 @@ input {
   font-weight: 500;
 }
 
+.room-count {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
 .player-list {
   display: grid;
   gap: 12px;
