@@ -74,7 +74,7 @@ The current branch is scaffold-only.
 Implemented today:
 
 - app shell and page routing
-- branded landing page and cleaned starter UI
+- branded landing page and cleaned starter UI, showing the app version ("Version 1.0")
 - create room flow, with a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
 - fetch room snapshot flow

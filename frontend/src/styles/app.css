@@ -223,6 +223,13 @@ input {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
+.app-version {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  text-align: center;
+}
+
 .summary-grid {
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
 }
