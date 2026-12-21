@@ -2,6 +2,8 @@
 
 This repository is a scaffold for the Scribble lab.
 
+To start the app locally, run `cd backend && npm install && npm run dev` in one terminal and `cd frontend && npm install && VITE_API_URL=http://localhost:3001 npm run dev` in another, then open http://localhost:5173.
+
 ## Overview
 
 This lab starts from a runnable but intentionally incomplete Scribble-style guessing game with a minimal REST backend and an in-memory room system. The work is a brownfield enhancement: inspect the starter, produce Spec Kit artifacts, implement the missing behavior incrementally, validate against acceptance criteria, and reflect on the AI-assisted workflow.
