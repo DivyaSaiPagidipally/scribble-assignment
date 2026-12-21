@@ -73,7 +73,7 @@ The current branch is scaffold-only.
 
 Implemented today:
 
-- app shell and page routing
+- app shell and page routing, with a "© 2026 Scribble" footer on every page
 - branded landing page and cleaned starter UI
 - create room flow, with a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
