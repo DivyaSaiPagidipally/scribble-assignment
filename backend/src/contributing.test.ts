@@ -10,4 +10,14 @@ describe("CONTRIBUTING.md", () => {
       /```bash\s+cd frontend\s+npm install\s+VITE_API_URL=http:\/\/localhost:3001 npm run dev\s+```/
     );
   });
+
+  it("explains how to open a pull request in one line", () => {
+    const guide = readFileSync(new URL("../../CONTRIBUTING.md", import.meta.url), "utf8");
+    const prLines = guide.split("\n").filter((line) => /open a pull request/i.test(line));
+
+    expect(prLines).toHaveLength(1);
+    expect(prLines[0]).toMatch(/branch/i);
+    expect(prLines[0]).toMatch(/`main`/);
+    expect(prLines[0]).toMatch(/pull_request_template\.md/);
+  });
 });
