@@ -24,6 +24,7 @@ Run `cd backend && npx vitest run src/docsNotes.test.ts` and inspect `docs/notes
 - `backend/src/docsNotes.test.ts`: failed before the note existed (ENOENT), passed after (1 test).
 - Full backend `npm test`: 16 passed. Frontend `npm test`: 51 passed.
 - `npx tsc -p tsconfig.json --noEmit` in backend passed. No lint script exists in the project.
+- Re-verification run (follow-up attempt, no code changes needed): `cd backend && npx vitest run` → 9 files, 16 tests passed; `npx tsc -p tsconfig.json --noEmit` passed.
 
 ## Docs updated
 
