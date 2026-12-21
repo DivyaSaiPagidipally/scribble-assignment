@@ -17,13 +17,19 @@ Followed the existing file-content test pattern (`backend/src/codeowners.test.ts
 
 ## How to verify
 
-Run `cd backend && npx vitest run src/checkNote4.test.ts` and inspect `docs/notes/check-4.md`.
+From the repo root:
+
+```sh
+cat docs/notes/check-4.md
+cd backend && npx vitest run src/checkNote4.test.ts
+```
 
 ## Tests
 
 - Added `backend/src/checkNote4.test.ts`: failed before the note existed (ENOENT), passed after.
 - Full backend `npm test`: 9 files, 16 tests passed.
 - `npx tsc -p tsconfig.json --noEmit` in backend: passed. No lint script exists in the project.
+- Re-verification run (building on the earlier attempt, no code changes): focused test 1 passed; full backend `npm test` 9 files, 16 tests passed; typecheck passed.
 
 ## Docs updated
 
