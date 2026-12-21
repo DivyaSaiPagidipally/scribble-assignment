@@ -24,6 +24,7 @@ Run `cd backend && npm test -- src/docsNoteCheck3.test.ts`, or `cat docs/notes/c
 - Added `backend/src/docsNoteCheck3.test.ts`: failed before the note existed (file not found), passed after (1 test).
 - Full backend `npm test`: 9 files, 16 tests passed.
 - `npx tsc -p tsconfig.json --noEmit` in backend passed. There is no lint script in the project.
+- Re-run on this branch: `cd backend && npm test` passed again (9 files, 16 tests); `cd backend && npx tsc -p tsconfig.json --noEmit` passed.
 
 ## Docs updated
 
