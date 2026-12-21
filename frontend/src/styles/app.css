@@ -139,6 +139,11 @@ input {
   font-size: 1.25rem;
 }
 
+.app-shell__help {
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
 .app-shell__main {
   flex: 1;
   display: flex;
