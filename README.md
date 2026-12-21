@@ -73,7 +73,7 @@ The current branch is scaffold-only.
 
 Implemented today:
 
-- app shell and page routing
+- app shell and page routing, with a Help link in the header that opens the project's GitHub issues
 - branded landing page and cleaned starter UI
 - create room flow, with a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
