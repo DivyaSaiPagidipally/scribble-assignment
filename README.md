@@ -75,6 +75,7 @@ Implemented today:
 
 - app shell and page routing
 - branded landing page and cleaned starter UI
+- "Hello scribble" greeting above the title on the Start page
 - create room flow, with a Copy button on the room code badge in the lobby and game screens
 - join room by code flow
 - fetch room snapshot flow
